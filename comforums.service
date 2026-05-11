@@ -1,0 +1,13 @@
+[Unit]
+Description=Gunicorn instance to serve ComForums
+After=network.target
+
+[Service]
+User=root
+Group=www-data
+WorkingDirectory=/root/ComForums
+EnvironmentFile=/root/ComForums/.env
+ExecStart=/root/ComForums/venv/bin/gunicorn --worker-class eventlet -w 1 --timeout 120 --keep-alive 5 --umask 007 --bind unix:/tmp/comforums.sock frontend:app
+
+[Install]
+WantedBy=multi-user.target

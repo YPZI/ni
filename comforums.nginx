@@ -1,0 +1,28 @@
+server {
+    listen 80;
+    server_name 45.142.141.45;
+    server_tokens off;
+
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "same-origin" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+
+    location / {
+        include proxy_params;
+        proxy_pass http://unix:/tmp/comforums.sock;
+    }
+
+    location /socket.io {
+        include proxy_params;
+        proxy_http_version 1.1;
+        proxy_buffering off;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "Upgrade";
+        proxy_pass http://unix:/tmp/comforums.sock;
+    }
+
+    location /static {
+        alias /root/ComForums/static;
+    }
+}
